@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encantadia Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.quiz-container {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #2a5298;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1e3c72;
+}
+
+#nextBtn {
+    background-color: #28a745;
+}
+
+#result {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2>✨ Encantadia Quiz ✨</h2>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "1. Who is the keeper of the Brilyante ng Hangin?",
+        options: ["Pirena", "Amihan", "Danaya", "Alena"],
+        answer: "Amihan"
+    },
+    {
+        question: "2. What is the fire kingdom in Encantadia?",
+        options: ["Lireo", "Sapiro", "Hathoria", "Adamya"],
+        answer: "Hathoria"
+    },
+    {
+        question: "3. Who is the main villain in the 2005 series?",
+        options: ["Ether", "Hagorn", "Asval", "Avria"],
+        answer: "Hagorn"
+    },
+    {
+        question: "4. Who controls water?",
+        options: ["Alena", "Pirena", "Amihan", "Danaya"],
+        answer: "Alena"
+    },
+    {
+        question: "5. What is the world of Encantadia called?",
+        options: ["Etheria", "Devas", "Minea", "Lireo"],
+        answer: "Minea"
+    },
+    {
+        question: "6. Who is the mother of the four Sang’gres?",
+        options: ["Reyna Minea", "Reyna Avria", "Reyna Amihan", "Reyna Ether"],
+        answer: "Reyna Minea"
+    },
+    {
+        question: "7. What gem does Pirena guard?",
+        options: ["Brilyante ng Tubig", "Brilyante ng Hangin", "Brilyante ng Apoy", "Brilyante ng Lupa"],
+        answer: "Brilyante ng Apoy"
+    },
+    {
+        question: "8. Who guards the Brilyante ng Lupa?",
+        options: ["Danaya", "Alena", "Amihan", "Pirena"],
+        answer: "Danaya"
+    },
+    {
+        question: "9. What kingdom was destroyed by Hathoria?",
+        options: ["Sapiro", "Etheria", "Adamya", "Minea"],
+        answer: "Etheria"
+    },
+    {
+        question: "10. Who became Queen of Lireo after Reyna Minea?",
+        options: ["Pirena", "Amihan", "Danaya", "Alena"],
+        answer: "Amihan"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const resultEl = document.getElementById("result");
+
+    resultEl.innerHTML = "";
+    answersEl.innerHTML = "";
+
+    let q = quizData[currentQuestion];
+    questionEl.innerHTML = `<h3>${q.question}</h3>`;
+
+    q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        answersEl.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    const correct = quizData[currentQuestion].answer;
+    const resultEl = document.getElementById("result");
+
+    if (selected === correct) {
+        score++;
+        resultEl.innerHTML = "✅ Correct!";
+    } else {
+        resultEl.innerHTML = "❌ Wrong! Correct answer: " + correct;
+    }
+
+    disableButtons();
+}
+
+function disableButtons() {
+    const buttons = document.querySelectorAll("#answers button");
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < quizData.length) {
+        loadQuestion();
+    } else {
+        showFinalScore();
+    }
+}
+
+function showFinalScore() {
+    document.querySelector(".quiz-container").innerHTML = `
+        <h2>🎉 Quiz Finished!</h2>
+        <p>Your Score: ${score}/10</p>
+        <button onclick="location.reload()">Restart Quiz</button>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
